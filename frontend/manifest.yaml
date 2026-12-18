@@ -1,0 +1,43 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend
+  Namespace: expense
+  # labels of deployment resources
+  labels:
+    app: frontend
+    tier: web
+    project: expense
+spec:
+  replicas: 3
+  selector:
+    matchlabels:    # replicaset labels # all labels should match
+      app: frontend
+      tier: web
+      project: expense
+  template:
+    metadata:
+      labels:        # pod labels
+        app: frontend
+        tier: web
+        project: expense
+    spec:
+      containers:     # conatiner labels
+      - name: nginx
+        image: joindevops/frontend:1.0.0    # this is the image pushed into the decker hub, refer Docker-files DEPLOYMENT for image in dockerhub
+---
+kind: Service       # service
+apiVersion: v1
+metadata:
+  name: frontend
+  Namespace: expense
+spec:
+  type: LoadBalancer
+  selector:   # labels are used as selectors
+    app: frontend
+    tier: web
+    project: expense
+  ports:
+  - protocol: TCP
+    port: 80  # service port
+    targetPort: 80     # frontend port manditory

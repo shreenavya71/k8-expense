@@ -1,0 +1,42 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: mysql
+  Namespace: expense
+  # labels of deployment resources
+  labels:
+    app: mysql
+    tier: mysql
+    project: expense
+spec:
+  replicas: 3
+  selector:
+    matchlabels:    # replicaset labels # all labels should match
+      app: mysql
+      tier: mysql
+      project: expense
+  template:
+    metadata:
+      labels:        # pod labels
+        app: mysql
+        tier: mysql
+        project: expense
+    spec:
+      containers:     # conatiner labels
+      - name: nginx
+        image: joindevops/mysql:1.0.0    # this is the image pushed into the decker hub, refer Docker-files DEPLOYMENT for image in dockerhub
+---
+kind: Service       # service
+apiVersion: v1
+metadata:
+  name: mysql
+  Namespace: expense
+spec:
+  selector:   # labels are used as selectors
+    app: mysql
+    tier: mysql
+    project: expense
+  ports:
+  - protocol: TCP
+    port: 3306  # service port
+    targetPort: 3306     # mysql port manditory

@@ -1,0 +1,42 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: backend
+  Namespace: expense
+  # labels of deployment resources
+  labels:
+    app: backend
+    tier: backend
+    project: expense
+spec:
+  replicas: 3
+  selector:
+    matchlabels:    # replicaset labels # all labels should match
+      app: backend
+      tier: backend
+      project: expense
+  template:
+    metadata:
+      labels:        # pod labels
+        app: backend
+        tier: backend
+        project: expense
+    spec:
+      containers:     # conatiner labels
+      - name: nginx
+        image: joindevops/backend:1.0.0    # this is the image pushed into the decker hub, refer Docker-files DEPLOYMENT for image in dockerhub
+---
+kind: Service       # service
+apiVersion: v1
+metadata:
+  name: backend
+  Namespace: expense
+spec:
+  selector:   # labels are used as selectors
+    app: backend
+    tier: backend
+    project: expense
+  ports:
+  - protocol: TCP
+    port: 8080  # service port
+    targetPort: 8080     # backend port manditory
