@@ -2,7 +2,7 @@ kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: mysql
-  Namespace: expense
+  namespace: expense
   # labels of deployment resources
   labels:
     app: mysql
@@ -11,7 +11,7 @@ metadata:
 spec:
   replicas: 3
   selector:
-    matchlabels:    # replicaset labels # all labels should match
+    matchLabels:    # replicaset labels # all labels should match
       app: mysql
       tier: mysql
       project: expense
@@ -30,7 +30,7 @@ kind: Service       # service
 apiVersion: v1
 metadata:
   name: mysql
-  Namespace: expense
+  namespace: expense
 spec:
   selector:   # labels are used as selectors
     app: mysql
