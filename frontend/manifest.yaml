@@ -24,7 +24,10 @@ spec:
     spec:
       containers:     # conatiner labels
       - name: nginx
-        image: joindevops/frontend:1.0.0    # this is the image pushed into the decker hub, refer Docker-files DEPLOYMENT for image in dockerhub
+        image: joindevops/frontend:1.1.0    # this is the image pushed into the decker hub, refer Docker-files DEPLOYMENT for image in dockerhub
+        conatiner:
+          port: 80
+
 ---
 kind: Service       # service
 apiVersion: v1
@@ -40,4 +43,4 @@ spec:
   ports:
   - protocol: TCP
     port: 80  # service port
-    targetPort: 80     # frontend port manditory
+    targetPort: 8080     # frontend port manditory
